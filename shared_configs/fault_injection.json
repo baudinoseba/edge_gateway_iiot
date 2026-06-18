@@ -1,0 +1,9 @@
+{
+  "a1_overpressure": false,
+  "a2_dry_run": false,
+  "a3_pump_mismatch": false,
+  "a4_plc_emergency": false,
+  "a5_water_quality": false,
+  "a6_high_temp": false,
+  "a11_comm_drop": false
+}

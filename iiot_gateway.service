@@ -1,0 +1,24 @@
+# Plantilla systemd — el servicio solo necesita la carpeta edge_gateway (autocontenida:
+# plant_config.json, shared_configs/, .env, gateway_storage.db se crean/usan ahí).
+#   sudo cp iiot_gateway.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now iiot_gateway.service
+#
+# Sustituir rutas de ejemplo por la carpeta real del edge en la Pi, p. ej. /home/pi/edge_gateway
+
+[Unit]
+Description=IIoT Edge Gateway (Modbus / Azure / Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/IIoT_Osmosis_Project/edge_gateway
+EnvironmentFile=-/home/pi/IIoT_Osmosis_Project/edge_gateway/.env
+ExecStart=/home/pi/IIoT_Osmosis_Project/edge_gateway/.venv_edge/bin/python /home/pi/IIoT_Osmosis_Project/edge_gateway/gateway_main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

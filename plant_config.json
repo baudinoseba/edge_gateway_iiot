@@ -1,0 +1,94 @@
+{
+  "asset_metadata": {
+    "id": "RO-SUNCHALES-001"
+  },
+  "simulation_settings": {
+    "update_interval_seconds": 30,
+    "time_multiplier": 5,
+    "simulated_dt_seconds": 150
+  },
+  "states": {
+    "0": "STANDBY",
+    "1": "STARTUP",
+    "2": "PRODUCTION",
+    "3": "FLUSH",
+    "4": "CIP"
+  },
+  "thresholds": {
+    "p_entrada_min": 1.0,
+    "p_bomba_max": 55.0,
+    "delta_p_limit_increase": 1.15,
+    "rechazo_critico": 90.0,
+    "orp_max_mv": 175
+  },
+  "alarm_thresholds": {
+    "a1_relative_to_nominal": true,
+    "a1_delta_over_nominal_bar": 6.0,
+    "a1_clear_delta_over_nominal_bar": 4.0,
+    "a1_limit_high_bar": 15.0,
+    "a1_clear_hysteresis_bar": 14.0,
+    "a1_persist_s": 2.0,
+    "a2_presion_entrada_low_bar": 0.5,
+    "a2_persist_s": 3.0,
+    "a3_fsm_production_state_name": "PRODUCTION",
+    "a3_grace_after_production_entry_s": 45.0,
+    "a3_presion_min_after_ramp_bar": 2.0,
+    "a3_ramp_s": 5.0,
+    "a3_treat_alta_on_at_entry_as_ramped": true,
+    "a5_cond_high_us_cm": 100.0,
+    "a5_clear_hysteresis_us_cm": 85.0,
+    "a5_persist_s": 3.0,
+    "a6_temp_high_c": 40.0,
+    "a6_clear_hysteresis_c": 38.0,
+    "a6_persist_s": 3.0,
+    "a11_consecutive_failures": 3,
+    "telegram_heartbeat_interval_s": 3600,
+    "telegram_max_messages_per_minute": 20,
+    "telegram_pending_queue_max": 50
+  },
+  "state_timeline_sim_seconds": {
+    "STANDBY": 300,
+    "STARTUP": 450,
+    "PRODUCTION": 900,
+    "FLUSH": 300,
+    "CIP": 450
+  },
+  "physics_constants": {
+    "rampa_psi_por_seg_sim": 10.0,
+    "rampa_bar_por_seg_sim": 0.6895,
+    "dump_valve_sim_seconds": 300,
+    "p_bomba_production_nom_bar": 47.0,
+    "p_entrada_production_nom_bar": 3.5,
+    "delta_p_membrane_nom_bar": 2.0,
+    "delta_p_membrane_noise_bar": 0.2,
+    "cond_entrada_nom_us_cm": 380,
+    "cond_permeado_target_us_cm": 22.0,
+    "salt_passage_min_frac": 0.015,
+    "salt_passage_max_frac": 0.02,
+    "salt_passage_noise_frac": 0.001,
+    "salt_passage_alarm_frac": 0.1,
+    "bad_passage_flush_accum_sim_s": 60.0,
+    "cond_decay_tau_sim_s": 500.0,
+    "temp_min_c": 20.0,
+    "temp_max_c": 25.0,
+    "booster_lead_alta_delay_s": 5.0,
+    "pump_shutdown_booster_after_alta_s": 3.0,
+    "q_perm_nom_l_min": 75.0,
+    "q_rech_nom_l_min": 25.0,
+    "q_perm_noise_l_min": 0.5,
+    "q_rech_noise_l_min": 0.3,
+    "fouling_perm_reduction": 0.15,
+    "fouling_rech_boost": 0.12
+  },
+  "connectivity": {
+    "ip": "127.0.0.1",
+    "listen_host": "0.0.0.0",
+    "port": 50200,
+    "slave_id": 1
+  },
+  "paths": {
+    "simulation_control_json": "simulation_control.json",
+    "simulation_mode_txt": "shared_configs/modo.txt",
+    "asset_manifest": "shared_configs/asset_manifest.json"
+  }
+}

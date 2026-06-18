@@ -1,0 +1,6 @@
+Objetivo	Comando
+¿Está vivo?	sudo systemctl status gateway_iiot.service
+¿Qué está haciendo ahora?	sudo journalctl -u gateway_iiot.service -f
+¿Qué pasó desde que prendió?	sudo journalctl -u gateway_iiot.service -b
+Reiniciar a mano	sudo systemctl restart gateway_iiot.service
+Frenar para hacer cambios	sudo systemctl stop gateway_iiot.service

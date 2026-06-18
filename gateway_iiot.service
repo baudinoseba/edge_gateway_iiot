@@ -1,0 +1,17 @@
+[Unit]
+Description=Servicio Gateway IIoT - Osmosis Sunchales
+After=network.target
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/Documents/IIoT_Osmosis_Project/edge_gateway
+ExecStart=/home/admin/Documents/IIoT_Osmosis_Project/edge_gateway/.venv_edge/bin/python gateway_main.py
+Environment=PYTHONUNBUFFERED=1
+
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Install]
+WantedBy=multi-user.target
